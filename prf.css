@@ -1,0 +1,520 @@
+/* "How the Brain Maps the Visual Field": styles on top of the MUW reveal.js theme
+   (_extensions/muw). Pruned from the Coimbra talk to what these slides use.
+   Colours are the Roadmap figure palette, so the slides and the live scenes in
+   js/prf.js read as one family. MIT licence, see LICENSE. */
+
+:root {
+  --accent: #D55E00;      /* the model: pRF, prediction, HRF, fit */
+  --ink: #333333;         /* measured data and element names */
+  --structure: #7f7f7f;   /* outlines and line art (Roadmap palette) */
+  --label: #5f5f5f;       /* grey text: glosses, labels, credits (6.4:1 on white; the
+                             Roadmap grey is only 4.0:1, too faint on a projector) */
+  --label-faint: #a0a0a0; /* text that is meant to recede: the rail's empty slots */
+  --faint: #bfbfbf;       /* rules, inactive grid */
+  --blank: #dddddd;       /* blank periods */
+  --paper: #ffffff;
+  --v1: #1f77b4;
+  --v2: #2ca02c;
+  --v3: #ff7f0e;
+  --mdb: #111d4e;
+  --interp: #1a7468;      /* MUW green, deepened for text (5.6:1) */         /* MUW dark blue */
+}
+
+/* ---- big statement slides ------------------------------------------------- */
+.reveal .statement {
+  font-size: 1.6em;
+  line-height: 1.35;
+  margin-top: 1.2em;
+}
+.reveal .statement p {
+  margin: 0.55em 0;
+}
+
+/* ---- tags (the "individual" pill on the maps slide) ------------------------ */
+.reveal .tag {
+  display: inline-block;
+  padding: 0.12em 0.7em;
+  border-radius: 1em;
+  font-size: 1.1em;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  border: 3px solid currentColor;
+}
+
+/* ---- citations: short notes, bottom right, just above the bar ------------- */
+.reveal .slides section > aside:not(.notes) {
+  position: absolute;
+  bottom: 42px;  /* text sits just above the 8% bar */
+  right: 0;
+  left: auto;
+  max-width: 70%;
+  text-align: right;
+  font-size: 0.62em;
+  color: var(--label);
+  line-height: 1.35;
+}
+.reveal .slides section > aside:not(.notes) a {
+  color: var(--label);
+}
+.reveal .slides section ol.aside-footnotes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fn;
+}
+
+/* all notes of a slide on one line: "1. Rosa et al. 2017, ...   2. Miranda et al. ..." */
+.reveal .slides section ol.aside-footnotes li {
+  display: inline;
+  counter-increment: fn;
+  margin-left: 1.2em;
+}
+.reveal .slides section ol.aside-footnotes li::before {
+  content: counter(fn) ". ";
+}
+.reveal .slides section ol.aside-footnotes p {
+  display: inline;
+  margin: 0;
+}
+
+/* ---- content area that fills the slide between heading and citation line ---
+   Absolute, so it does not depend on how tall reveal makes the section. The bar
+   covers the bottom ~50 px of the slide and the citation line sits above it, so the
+   bottom edge clears both. */
+.reveal .slides section .fill {
+  position: absolute;
+  top: 110px;
+  bottom: 140px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: stretch;
+}
+.reveal .fill > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.reveal .tag-ind { color: var(--ink); }
+.reveal .centered {
+  text-align: center;
+}
+
+/* ---- workflow rail: js/prf.js adds it to slides with data-rail ----------
+   Six slots in Roadmap Fig 1 order; a slot fills when its step has been explained, and
+   reveal's auto-animate flies the step's main element into it (same data-id).
+   Auto-animate measures elements by their offset inside the nearest positioned parent,
+   so the rail box must have the same origin as .fill (top 110px, left 0): only then
+   does a flight start where the element really was. The slot column sits at its right. */
+.reveal .slides section .rail {
+  position: absolute;
+  top: 110px;          /* = .fill top */
+  left: 0;             /* = .fill left */
+  right: 0;
+  bottom: 100px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 5;
+}
+.reveal .rail-col {
+  width: 140px;
+  margin-right: 0;     /* inside the slide box: anything beyond is cut off on some screens */
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);   /* nothing paints over the rail */
+  border-left: 2px solid var(--blank);
+}
+.reveal .rail-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.reveal .rail-slot canvas,
+.reveal .rail-empty {
+  width: 104px;
+  height: 104px;
+  display: block;
+}
+.reveal .rail-empty {
+  border: 2px dashed var(--faint);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.reveal .rail-label {
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--label-faint);
+  white-space: nowrap;
+}
+.reveal .rail-slot.filled .rail-label {
+  color: var(--ink);
+}
+
+/* content on rail slides keeps clear of the rail */
+.reveal .slides section[data-rail] .fill {
+  right: 210px;
+}
+
+/* ---- layouts ---------------------------------------------------------------- */
+.reveal .stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+.reveal .stage canvas {
+  display: block;
+}
+.reveal .stage .side {
+  max-width: 760px;
+  text-align: left;
+}
+.reveal .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.15em;
+}
+.reveal .steps li {
+  margin: 0 0 0.9em 0;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+}
+.reveal .steps .n {
+  display: inline-block;
+  width: 1.6em;
+  text-indent: 0;
+  font-weight: bold;
+  color: var(--label);
+}
+.reveal .steps .gloss {
+  display: block;
+  color: var(--label);
+  font-size: 0.82em;
+}
+.reveal .caption-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4em 1.6em;
+  font-size: 1.15em;
+}
+.reveal .accent {
+  color: var(--accent);
+}
+.reveal img.prf-pial {
+  display: none !important;
+}
+.reveal .steps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reveal .steps .gloss {
+  text-indent: 0;
+}
+.reveal .fill > p {
+  text-align: center;
+  margin: 0;
+}
+.reveal .caption-row > div {
+  margin: 0;
+}
+.reveal canvas[data-prf="timeline"] {
+  display: block;
+  margin: 0 auto;
+}
+.reveal img.prf-scanner {
+  display: none !important;
+}
+
+/* rows that must keep the same height on consecutive slides, so the row above stays put */
+.reveal .stage.row400 {
+  height: 400px;
+}
+
+/* a chain of steps joined by arrows drawn inside the canvases: no gap, so they touch */
+.reveal .stage.chain {
+  gap: 0;
+}
+.reveal .stage.chain .chain-text {
+  margin-left: 50px;
+}
+
+/* ---- slides 6, 12, 13 ------------------------------------------------------- */
+.reveal .sphere {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reveal .sphere img {
+  margin: 0;
+}
+.reveal .caption-c {
+  text-align: center;
+  font-size: 0.95em;
+}
+.reveal .hemi-l { color: #1f6fa3; font-weight: bold; }
+
+/* the hemifield colours of js/prf.js */
+.reveal .hemi-r { color: #963d7c; font-weight: bold; }
+.reveal .maps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.reveal .map-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reveal .map-col p {
+  margin: 0;
+}
+.reveal .map-col img {
+  width: 300px;
+  margin: 0;
+}
+.reveal .map-col img.cbar {
+  width: 230px;
+}
+.reveal .map-head {
+  font-weight: bold;
+  font-size: 0.85em;
+}
+.reveal img.prf-field {
+  display: none !important;
+}
+.reveal .maps-grid {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.reveal .maps-grid .map-col img {
+  width: 340px;
+}
+.reveal .maps-grid .map-col img.cbar {
+  width: 250px;
+}
+.reveal .rail-slot img.rail-img {
+  width: 104px;
+  height: 104px;
+  margin: 0;
+  display: block;
+  border-radius: 50%;
+}
+
+/* slide 6 -> 7: an invisible stand-in over the flat V1 map; reveal flies slide 7's
+   brain from here (same data-id and tag), so the map seems to travel into the brain */
+.reveal canvas.fly-anchor {
+  position: absolute;
+  pointer-events: none;
+}
+.reveal img.prf-surf {
+  display: none !important;
+}
+
+/* slide 7: the right hemisphere's render the same size as the live left sphere (600 px,
+   plus the 50 px the left canvas keeps for its stage label) */
+.reveal .sphere img.sphere-r {
+  width: 600px;
+  height: 600px;
+  max-width: none;
+  max-height: none;
+  margin-bottom: 40px;
+  flex-shrink: 0;
+}
+.reveal .sphere canvas {
+  flex-shrink: 0;
+}
+
+/* a caption that must not move the canvas above it: same layout as the slide before */
+.reveal .slides section .caption-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+/* slide 9: the sentence on its own line, the parameters together below it */
+.reveal .caption-row > div:first-child {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+/* ---- "From Stimulus to Map": the workflow, before it becomes the rail ------------
+   The circles and labels carry the rail's data-ids, so reveal flies them into the rail
+   on the next slide; arrows and glosses fade. */
+.reveal .flow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+}
+.reveal .flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 230px;
+}
+.reveal .flow-step .rail-slot {
+  gap: 10px;
+}
+.reveal .flow-step .rail-empty {
+  width: 170px;
+  height: 170px;
+  border-width: 3px;
+}
+.reveal .flow-step .rail-label {
+  font-size: 30px;
+  color: var(--ink);
+}
+.reveal .flow-gloss {
+  margin-top: 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--label);
+  text-align: center;
+}
+.reveal .flow-arrow {
+  font-size: 44px;
+  color: var(--structure);
+  margin-top: 58px;
+}
+
+/* coming forward, the steps and arrows fade in one after the other, each starting before
+   the one before has finished (js/prf.js sets .flow-seq on the slide) */
+@keyframes flow-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal section.flow-seq .flow > * {
+  animation: flow-in 0.7s ease both;
+}
+.reveal section.flow-seq .flow > :nth-child(1) { animation-delay: 0.40s; }
+.reveal section.flow-seq .flow > :nth-child(2) { animation-delay: 0.58s; }
+.reveal section.flow-seq .flow > :nth-child(3) { animation-delay: 0.76s; }
+.reveal section.flow-seq .flow > :nth-child(4) { animation-delay: 0.94s; }
+.reveal section.flow-seq .flow > :nth-child(5) { animation-delay: 1.12s; }
+.reveal section.flow-seq .flow > :nth-child(6) { animation-delay: 1.30s; }
+.reveal section.flow-seq .flow > :nth-child(7) { animation-delay: 1.48s; }
+.reveal section.flow-seq .flow > :nth-child(8) { animation-delay: 1.66s; }
+.reveal section.flow-seq .flow > :nth-child(9) { animation-delay: 1.84s; }
+.reveal section.flow-seq .flow > :nth-child(10) { animation-delay: 2.02s; }
+.reveal section.flow-seq .flow > :nth-child(11) { animation-delay: 2.20s; }
+
+/* ---- figures with a grey caption, and the take-home line ---------------------------- */
+.reveal .fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 !important;
+}
+.reveal .fig img {
+  display: block;
+  margin: 0 !important;
+  max-width: none;
+  max-height: none;
+}
+.reveal .fig .fig-cap {
+  margin-top: 10px;
+  font-size: 0.7em;
+  line-height: 1.25;
+  color: var(--label);
+  text-align: center;
+  max-width: 640px;
+}
+.reveal .fig .fig-cap strong {
+  color: var(--ink);
+}
+.reveal .take {
+  text-align: center;
+  font-size: 1.0em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.reveal .take strong {
+  color: var(--mdb);
+}
+.reveal .tag.tag-small {
+  font-size: 0.8em;
+  padding: 0.05em 0.6em;
+  margin-left: 0.4em;
+  border-width: 2.5px;
+  vertical-align: 0.05em;
+}
+
+/* a small grey note ("this subject's measured pRFs, lightly smoothed") */
+.reveal .prelim {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.7em;
+  color: var(--label);
+  letter-spacing: 0.04em;
+}
+
+/* the closing recap: the flow again, each step with its thumbnail */
+.reveal .flow.tools .flow-step .rail-slot canvas,
+.reveal .flow.tools .flow-step img.flow-img {
+  width: 170px;
+  height: 170px;
+}
+
+/* ---- the wave -------------------------------------------------------------------- */
+.reveal .stage.wave-stage {
+  gap: 30px;
+  align-items: center;
+}
+
+/* larger type for the projector: captions and footnotes */
+.reveal .fig .fig-cap { font-size: 0.78em; }
+.reveal .slides section > aside:not(.notes) { font-size: 0.68em; }
+
+/* footnotes: a long line wraps right-aligned, and gets more room before it wraps */
+.reveal .slides section > aside:not(.notes) { max-width: 80%; }
+.reveal .slides section ol.aside-footnotes { display: block; text-align: right; }
+
+/* "What Is a pRF?": the neuron's, the voxel's and the pRF's sentences share one place */
+.reveal .caption-row > .cap-stack { display: grid; flex-basis: 100%; text-align: center; margin: 0; }
+.reveal .cap-stack > div { grid-area: 1 / 1; margin: 0; }
+
+/* the note under the result maps */
+.reveal .maps-note { display: block; text-align: center; font-size: 0.66em; color: var(--label); margin: 4px 0 0 !important; }
+
+/* the deck's base size, for the minimum text size set in js/prf.js */
+.reveal { --deck-fs: 30px; }
+
+/* footnotes a little larger too */
+.reveal .slides section > aside:not(.notes) { font-size: 0.74em; max-width: 86%; }
+
+/* captions wrap on their own at the larger size */
+.reveal .fig .fig-cap { max-width: 780px; text-wrap: balance; }
+
+/* a figure standing alone in the slide stays centred */
+.reveal .fill > .fig { align-self: center; margin-left: auto !important; margin-right: auto !important; }
+
+/* captions at most a little wider than a typical plot */
+.reveal .fig .fig-cap { max-width: 700px; }
+
+/* the caption spans are inline: their width is set on the paragraph that holds them */
+.reveal .fig > p:has(.fig-cap) { max-width: 700px; text-wrap: balance; }
+
+/* footnote markers never push a caption line down */
+.reveal .fig-cap sup, .reveal .fig-cap .footnote-ref { line-height: 0; }
+
+/* captions centred under their figure (the caption spans are inline: centre the paragraph's text) */
+.reveal .fig > p:has(.fig-cap) { text-align: center; margin-left: auto !important; margin-right: auto !important; }
+
+/* "How to Use These Slides": one wide column, so the glosses do not wrap */
+.reveal .howto .side { max-width: 1300px; }

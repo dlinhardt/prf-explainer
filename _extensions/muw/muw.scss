@@ -1,0 +1,232 @@
+/*-- scss:defaults --*/
+
+$mdb:  #111d4e;
+$bar-height: 8%;//50px;
+$logo-height: 5%;//30px;
+$font-family-sans-serif: "Lucida Sans", !default;
+$presentation-heading-font: "Georgia", !default;
+// MedUni style guide (2022): headlines in Danton Regular -> Georgia Regular (not bold);
+// body, captions and small headings in Akkurat Pro -> Lucida Sans.
+$presentation-heading-font-weight: 400;
+$slide-number-font-size: 12px;
+$text-color: black;
+$presentation-font-size-root: 30px;
+
+$darkblue: #111d4e;
+
+$lightblue0: #5fb4e5;
+$lightblue1: #97cfec;
+$lightblue2: #b5dcf1;
+$lightblue3: #cfe8f6;
+$lightblue4: #e7f3fb;
+
+$green0: #2f8e91;
+$green1: #84c9bc;
+$green2: #a8d7cd;
+$green3: #c8e5df;
+$green4: #e4f2ef;
+
+$coral0: #f0a794;
+$coral1: #f8c0b0;
+$coral2: #fad1c4;
+$coral3: #fce1d8;
+$coral4: #fdf0eb;
+$coral5: #fef7f5;
+
+/*-- scss:rules --*/
+
+/* Title Slide: the inverse of a normal slide -- blue page with white text,
+   white bottom bar with the blue logo, no footer and no slide number.
+   reveal.js puts the title slide's data-state ("muw-title") on the viewport. */
+#title-slide {
+  text-align: left !important;
+  .title,
+  .subtitle,
+  .author,
+  .institute,
+  .date,
+  .quarto-title-author,
+  .quarto-title-affiliation {
+    color: white !important;
+    text-align: left !important;
+  }
+  .quarto-title-authors {
+    justify-content: flex-start !important;
+    margin-top: 1.2em;
+  }
+  .quarto-title-author {
+    padding-left: 0 !important;
+  }
+}
+
+.muw-title {
+  .reveal::after {
+    background: white;
+  }
+  .reveal .slide-logo {
+    filter: brightness(0%) invert(11%) sepia(68%) saturate(2152%) hue-rotate(216deg) brightness(78%) contrast(98%);
+  }
+  .reveal .footer,
+  .reveal .slide-number {
+    display: none !important;
+  }
+}
+
+/* Level1 slides
+.reveal .slides section.level1 {
+  background-color: $mdb;
+  background-size: 100% 100%;
+  color:            white;
+  h1 {
+    color: white;
+  }
+}*/
+
+/* Level2 slides
+.reveal .slides section.level2 {
+  background-color: white !important;
+  color:            black;
+  h2 {
+    color: $mdb;
+  }
+}*/
+
+.reveal{
+  background-color: white;
+  color:            $text-color;
+  h1, h2 {
+    color: $mdb;
+  }
+}
+
+.dimmed {
+  color: lighten($text-color, 50%) !important;
+}
+
+
+/* Logo on all slides */
+.reveal .slide-logo {
+  display: block;
+  position: fixed;
+  bottom: calc((#{$bar-height} - #{$logo-height}) / 2) !important;
+  right: unset !important;
+  top: unset !important;
+  left: 45px;
+  height: $logo-height !important;
+  max-height: $logo-height !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 9998 !important;
+}
+// .reveal .section.title-slide,
+// .reveal .quarto-title-block {
+//   & ~ .slide-logo {
+//     filter: brightness(0%) !important;
+//   }
+// }
+//brightness(0%) invert(11%) sepia(68%) saturate(2152%) hue-rotate(216deg) brightness(78%) contrast(98%)
+// footer and slide number: on the bar's midline, in the heading serif (the
+// wordmark of the logo next to them is a serif too)
+.reveal .footer {
+  z-index: 9999 !important;
+  position: fixed;
+  // right-aligned, just left of the slide number
+  left: unset !important;
+  right: calc(2% + 90px) !important;
+  bottom: unset !important;
+  top: calc(100% - #{$bar-height} / 2) !important;
+  transform: translateY(-50%);
+  text-align: right !important;
+  font-family: $presentation-heading-font !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  color: white !important;
+}
+.reveal .footer p {
+  margin: 0 !important;
+}
+
+/* Draw the bar fixed at viewport bottom */
+.reveal::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: $bar-height;
+  background: $mdb;
+  pointer-events: none;
+  z-index: 9997 !important;
+}
+
+.reveal .slide-number {
+  position: fixed;
+  display: block;
+  right: 2% !important;
+  bottom: unset !important;
+  top: calc(100% - #{$bar-height} / 2) !important;
+  transform: translateY(-50%);
+  height: auto !important;
+  left: unset !important;
+  z-index: 9999 !important;
+  font-family: $presentation-heading-font;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+  background-color: unset !important;
+  padding: 0;
+}
+
+.reveal .slide ul li {
+  margin-top: 0.2em !important;
+  margin-bottom: 0.1em !important;
+}
+
+.reveal code {
+  max-height: 100% !important;
+}
+/* Prevent slide content from overlapping the fixed bar.
+   This handles normal flow content. For absolutely positioned elements,
+   keep bottom values above $bar-height (50px). */
+.reveal .slides section {
+  padding-bottom: calc(#{$bar-height} + 0.75rem) !important;
+  box-sizing: border-box;
+}
+
+.dark-terminal {
+  background-color: #2e2e2e !important;  /* dark gray */
+}
+
+/* Coloured borders around the left/right stimulus images.
+   Convention: left stim = blue, right stim = red
+   (matches activation map colours: stim activates contralateral hemisphere) */
+.reveal .stim-left {
+  border: 8px solid #0a4a8a !important;   /* blue = left stimulus */
+  box-sizing: border-box;
+}
+.reveal .stim-right {
+  border: 8px solid #c1272d !important;   /* red = right stimulus */
+  box-sizing: border-box;
+}
+
+/* Make sure images/videos never overflow the usable slide area.
+   Slide canvas is 1080 px, blue bar overlaps the bottom 50 px,
+   the section padding takes another ~62 px, slide title eats ~120 px.
+   So a centred figure with text around it gets ~750 px max.
+   Cap media to that so it auto-shrinks instead of being clipped. */
+.reveal .slides section img,
+.reveal .slides section video {
+  max-height: 850px !important;
+  object-fit: contain;
+}
+
+/* Tighter cap when figures sit inside .columns (text usually shares the slide) */
+.reveal .slides section .columns img,
+.reveal .slides section .columns video {
+  max-height: 800px !important;
+}

@@ -1,0 +1,9 @@
+.DS_Store
+.quarto/
+index_files/
+/index.html
+docs/figures/
+*_files/
+
+/.quarto/
+**/*.quarto_ipynb

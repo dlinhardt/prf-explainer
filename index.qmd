@@ -1,0 +1,409 @@
+---
+title: "How the Brain Maps the Visual Field"
+subtitle: "Population receptive field (pRF) mapping, explained"
+author: "David Linhardt"
+institute: "High Field MR Center, Center for Medical Physics and Biomedical Engineering, Medical University of Vienna, Austria"
+date: 2026-12-07
+date-format: "D MMMM YYYY"
+bibliography: references.bib
+csl: short-notes.csl
+nocite: |
+  @Benson_2014, @Benson_2018_eLife
+format:
+  muw-revealjs:
+    width: 1920
+    height: 1080
+    embed-resources: true
+    css: prf.css
+revealjs-plugins:
+  - pointer
+include-after-body:
+  - text: |
+      <script src="js/roadmap_data.js"></script>
+      <script src="js/inflation_data.js"></script>
+      <script src="js/atlas_data.js"></script>
+      <script src="js/prf.js"></script>
+---
+
+## How to Use These Slides
+
+::: {.fill}
+::: {.stage .howto}
+::: {.side}
+::: {.steps}
+- [→]{.n}**next step** [arrow keys or space: most slides build up click by click]{.gloss}
+- [S]{.n}**speaker notes** [what to say on each slide and at each click]{.gloss}
+- [F]{.n}**full screen** [Esc: overview of all slides]{.gloss}
+- [✋]{.n}**try it** [*The Stimulus*: drag along the timeline · *Stimulus × pRF → Prediction*: drag the pRF, scroll to change its size, double-click to reset · *Finding the pRF*: click the map to try your own pRF]{.gloss}
+:::
+:::
+:::
+
+::: {.take}
+Everything moving on these slides is computed live in the browser from one real measurement:<br>
+the author's own brain, one session of pRF mapping at 3 T.
+:::
+:::
+
+::: notes
+- Built with Quarto and reveal.js; the source and how to reuse the visualizations: see the README of the repository.
+:::
+
+## Each Hemisphere Sees Half the World
+
+![](figures/field_photo.jpg){.prf-field}
+
+::: {.fill}
+<canvas data-prf="hemifields" width="1840" height="780"></canvas>
+:::
+
+<div class="fragment"></div>
+
+::: notes
+- Look at the cross, the university.
+- Click: left field → right hemisphere, and vice versa (chiasm, LGN, V1).
+:::
+
+## Neighbours Stay Neighbours
+
+::: {.fill}
+<canvas data-prf="retinotopy" width="1700" height="780"></canvas>
+
+:::
+
+<div class="fragment"></div>
+
+::: notes
+- Right field → left V1, flat, upside down: upper field below the calcarine.
+- Neighbours stay neighbours. Fovea at the back. No magnification yet.
+:::
+
+## The Centre Gets Most of the Cortex {auto-animate=true}
+
+::: {.fill}
+<canvas data-prf="magnification" data-id="mag-photo" width="1700" height="780"></canvas>
+
+<canvas class="fly-anchor" data-id="hemi-L" width="10" height="10" style="left:1000px; top:75px; width:720px; height:640px"></canvas>
+:::
+
+::: {.fragment .caption-bottom}
+the central 10° take up more than half of V1[@Horton_1991]
+:::
+
+::: notes
+- Magnification falls with eccentricity (Horton & Hoyt): log-polar map, fovea swells.
+- Click: central 10° > half of V1. Comes back at volume vs surface.
+:::
+
+## Maps of the Visual Field {auto-animate=true}
+
+![](figures/maps/pol_hemi-L_sphere-cut.png){.prf-surf .prf-surf-sphere-pol}
+![](figures/maps/colorbar_pol.png){.prf-surf .prf-colorbar-pol}
+
+::: {.fill}
+<canvas data-prf="mag-ghost" data-id="mag-photo" class="fly-anchor" width="1700" height="780" style="left:0; top:25px; width:1700px; height:780px; opacity:0"></canvas>
+
+::: {.stage}
+::: {.sphere}
+<canvas data-prf="inflate" width="760" height="650"></canvas>
+
+::: {.fragment .caption-c fragment-index=2}
+left hemisphere: [right half]{.hemi-r} of the field
+:::
+:::
+
+::: {.sphere}
+::: {.r-stack}
+<canvas data-prf="v1-mini" data-id="hemi-L" class="fragment fade-out" data-fragment-index="2" width="432" height="384"></canvas>
+
+![](figures/maps/pol_hemi-R.jpg){.sphere-r .fragment fragment-index=2}
+:::
+
+::: {.caption-c .fragment fragment-index=2}
+right hemisphere: [left half]{.hemi-l} of the field
+:::
+:::
+:::
+
+::: {.fragment .statement .centered fragment-index=3}
+V1, V2, V3: neighbouring maps, mirror images at each border
+:::
+:::
+
+<div class="fragment" data-fragment-index="1"></div>
+
+::: notes
+- Our subject's left hemisphere, from the midline; V1 along the calcarine.
+- 1 inflate → sphere → measured map · 2 right hemisphere + colour wheel (split, measured) · 3 V1–V3 bands, mirror images at each border.
+:::
+
+## From Stimulus to Map {auto-animate=true}
+
+::: {.fill}
+::: {.statement .centered}
+How do we measure such a map in one person? In six steps:
+:::
+
+<div class="flow">
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-stimulus"></div><div class="rail-label" data-id="rail-label-stimulus">stimulus</div></div><div class="flow-gloss">what the subject sees</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-acquisition"></div><div class="rail-label" data-id="rail-label-acquisition">acquisition</div></div><div class="flow-gloss">fMRI while they look</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-preprocessing"></div><div class="rail-label" data-id="rail-label-preprocessing">preprocessing</div></div><div class="flow-gloss">clean signals on the cortex</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-model"></div><div class="rail-label" data-id="rail-label-model">pRF model</div></div><div class="flow-gloss">predict each point's response</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-fit"></div><div class="rail-label" data-id="rail-label-fit">fit</div></div><div class="flow-gloss">find the pRF that explains it</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><div class="rail-empty" data-id="rail-ring-maps"></div><div class="rail-label" data-id="rail-label-maps">maps</div></div><div class="flow-gloss">every point together: the map</div></div>
+</div>
+:::
+
+::: notes
+- How do we get this for one person, in ~25 min of scanning? Six steps; the strip becomes the rail.
+:::
+
+## What Is a pRF? {auto-animate=true data-rail=""}
+
+![](figures/pial_hemi-L.png){.prf-pial}
+
+::: {.fill}
+<canvas data-prf="prf-intro" width="1500" height="640"></canvas>
+
+::: {.caption-row}
+::: {.cap-stack}
+::: {.fragment .fade-in-then-out}
+**receptive field:** the region of the retina that must be lit for a single neuron to respond,<br>first described in single optic nerve fibres[@Hartline_1938]
+:::
+::: {.fragment .fade-in-then-out}
+one voxel holds hundreds of thousands of neurons[@Logothetis_2008];<br>fMRI measures them all together
+:::
+::: {.fragment}
+their receptive fields add up to the **population receptive field**, the **pRF**[@Dumoulin_2008]
+:::
+:::
+::: {.fragment}
+position [x~0~, y~0~]{.accent}
+:::
+::: {.fragment}
+size [σ]{.accent}
+:::
+:::
+:::
+
+::: notes
+- 1 receptive field (Hartline 1938, paraphrased) · 2 one voxel = hundreds of thousands of neurons, each with its own small receptive field · 3 their sum: the pRF · 4 position x₀, y₀ · 5 size σ.
+- Three numbers per point.
+:::
+
+## The Stimulus {auto-animate=true data-rail="" data-prf-t0="10"}
+
+::: {.fill}
+::: {.stage}
+<canvas data-prf="stimulus" data-id="rail-stimulus" width="600" height="600"></canvas>
+
+::: {.side}
+::: {.incremental .steps}
+- [1]{.n}**field of view** [degrees of visual angle]{.gloss}
+- [2]{.n}**aperture** (where) [a bar sweeping in 8 directions]{.gloss}
+- [3]{.n}**carrier** (what) [a flickering checkerboard: drives V1 strongly]{.gloss}
+- [4]{.n}**task** [report the colour change of the fixation dot: keeps gaze and attention]{.gloss}
+:::
+:::
+:::
+
+<canvas data-prf="timeline" width="1300" height="110"></canvas>
+:::
+
+::: notes
+- Fixate the dot. 4 components: field of view, aperture, carrier, task.
+- 6× speed; real: 8 sweeps + blanks, 385 s. Timeline is clickable.
+:::
+
+## Stimulus × pRF → Prediction {auto-animate=true data-rail="stimulus" data-prf-speed="7.5"}
+
+::: {.fill}
+::: {.stage}
+<canvas data-prf="overlap" data-id="rail-model" width="520" height="520"></canvas>
+<canvas data-prf="prediction" width="1080" height="620"></canvas>
+:::
+:::
+
+<div class="fragment"></div>
+<div class="fragment"></div>
+<div class="fragment"></div>
+<div class="fragment"></div>
+<div class="fragment"></div>
+
+::: notes
+- Bar × pRF overlap = neural response, 8 sweeps → 8 bursts.
+- 1 HRF · 2 predicted BOLD · 3 whole run · 4 peak timing = position · 5 peak width = size.
+- Live: drag the pRF, scroll for σ.
+:::
+
+## From Scanner to Time Course {auto-animate=true data-rail="stimulus,model"}
+
+![](figures/scanner.svg){.prf-scanner}
+
+::: {.fill}
+<canvas data-prf="prep-trace" data-id="trace-row" width="1680" height="380"></canvas>
+
+::: {.stage .row400 .chain}
+<canvas data-prf="prep-scanner" data-id="rail-acquisition" width="260" height="260"></canvas>
+<canvas data-prf="prep-volumes" width="400" height="400"></canvas>
+<canvas data-prf="prep-box" data-id="rail-preprocessing" width="300" height="300"></canvas>
+<canvas data-prf="prep-text" class="chain-text" width="460" height="400"></canvas>
+:::
+:::
+
+<div class="fragment"></div>
+<div class="fragment"></div>
+
+::: notes
+- 1 one volume per second, 385 per run · 2 preprocessing: motion, distortion, registration (one resampling), drift.
+- Artefacts simulated; the clean trace is real (average of 4 runs).
+:::
+
+## Finding the pRF {auto-animate=true data-rail="stimulus,acquisition,preprocessing,model" data-prf-grown="1"}
+
+::: {.fill}
+<canvas data-prf="fit-trace" data-id="trace-row" width="1680" height="380"></canvas>
+
+::: {.stage .row400}
+<canvas data-prf="fit-field" data-id="rail-fit" width="400" height="400"></canvas>
+<canvas data-prf="fit-readout" width="1080" height="380"></canvas>
+:::
+:::
+
+<div class="fragment"></div>
+<div class="fragment"></div>
+<div class="fragment"></div>
+
+::: notes
+- Optional: "where would you put it?" (click the map).
+- 1 coarse grid, R² 0.77 · 2 fine fit, R² 0.79 · 3 → eccentricity 2.2°, polar angle 33°.
+:::
+
+## Result Maps {auto-animate=true data-rail="stimulus,acquisition,preprocessing,model,fit"}
+
+::: {.fill}
+::: {.maps-grid}
+::: {.map-col}
+[eccentricity]{.map-head}
+
+![](figures/maps/ecc_hemi-L.jpg){data-id="rail-maps"}
+
+![](figures/maps/ecc_hemi-R.jpg)
+
+![](figures/maps/colorbar_ecc.png){.cbar}
+:::
+
+::: {.map-col .fragment}
+[polar angle]{.map-head}
+
+![](figures/maps/pol_hemi-L.jpg)
+
+![](figures/maps/pol_hemi-R.jpg)
+
+![](figures/maps/colorbar_pol.png){.cbar}
+:::
+
+::: {.map-col .fragment}
+[pRF size]{.map-head}
+
+![](figures/maps/sigma_hemi-L.jpg)
+
+![](figures/maps/sigma_hemi-R.jpg)
+
+![](figures/maps/colorbar_sigma.png){.cbar}
+:::
+
+:::
+
+[one person, about 25 minutes of scanning <span class="tag tag-ind tag-small">individual</span>]{.maps-note}
+:::
+
+::: notes
+- Every vertex: maps. 1 polar angle · 2 pRF size (grows with eccentricity and V1→V3).
+- ~3600 V1 vertices, ~25 min of scanning.
+:::
+
+## The Map at Work {auto-animate=true data-rail="stimulus,acquisition,preprocessing,model,fit,maps" data-prf-speed="4"}
+
+::: {.fill}
+::: {.stage .wave-stage}
+::: {.fig}
+<canvas data-prf="wave-rh" width="580" height="480"></canvas>
+
+[right hemisphere: [left half]{.hemi-l} of the field]{.fig-cap}
+:::
+
+<canvas data-prf="wave-stim" width="380" height="380"></canvas>
+
+::: {.fig}
+<canvas data-prf="wave-lh" width="580" height="480"></canvas>
+
+[left hemisphere: [right half]{.hemi-r} of the field]{.fig-cap}
+:::
+:::
+
+::: {.take}
+Every point of V1–V3 answers when the bar crosses its pRF: the sweep becomes a wave over the cortex.<br>
+[this subject's measured pRFs, lightly smoothed]{.prelim}
+:::
+:::
+
+::: notes
+- Every point answers when the bar crosses its pRF: a wave over the cortex. Left field → right hemisphere.
+:::
+
+
+## Six Steps, One Map {auto-animate=true}
+
+::: {.fill}
+::: {.statement .centered}
+One person, about 25 minutes of scanning: a map of the visual field on the cortex
+:::
+
+<div class="flow tools">
+<div class="flow-step"><div class="rail-slot"><canvas data-prf="thumb-stimulus" data-id="rail-stimulus" width="170" height="170"></canvas><div class="rail-label" data-id="rail-label-stimulus">stimulus</div></div><div class="flow-gloss">a bar sweeps the visual field</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><canvas data-prf="thumb-acquisition" data-id="rail-acquisition" width="170" height="170"></canvas><div class="rail-label" data-id="rail-label-acquisition">acquisition</div></div><div class="flow-gloss">fMRI, one volume per second</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><canvas data-prf="thumb-preprocessing" data-id="rail-preprocessing" width="170" height="170"></canvas><div class="rail-label" data-id="rail-label-preprocessing">preprocessing</div></div><div class="flow-gloss">clean time courses on the cortex</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><canvas data-prf="thumb-model" data-id="rail-model" width="170" height="170"></canvas><div class="rail-label" data-id="rail-label-model">pRF model</div></div><div class="flow-gloss">stimulus × pRF → predicted response</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><canvas data-prf="thumb-fit" data-id="rail-fit" width="170" height="170"></canvas><div class="rail-label" data-id="rail-label-fit">fit</div></div><div class="flow-gloss">the pRF that explains the data</div></div>
+<div class="flow-arrow">&rarr;</div>
+<div class="flow-step"><div class="rail-slot"><img class="rail-img flow-img" src="figures/maps/ecc_hemi-L.jpg" data-id="rail-maps"><div class="rail-label" data-id="rail-label-maps">maps</div></div><div class="flow-gloss">position and size at every point</div></div>
+</div>
+
+::: {.take}
+Each step changes the result: report every one of them with every map.
+:::
+:::
+
+::: notes
+- Recap: stimulus, acquisition, preprocessing, model, fit, maps. Three numbers per point of the cortex: x₀, y₀, σ.
+- Each step can change the map; a change in method can look like a change in the brain.
+:::
+
+## Use, Share, Cite
+
+::: {.fill}
+::: {.statement .centered}
+These slides and their code are free to use, adapt and share.<br>
+**If you use them, please cite them.**
+:::
+
+::: {.take}
+Source, citation and how to reuse a visualization: **[github.com/dlinhardt/prf-explainer](https://github.com/dlinhardt/prf-explainer)**<br>
+[slides, figures and data: CC BY 4.0 · code: MIT]{.prelim}
+:::
+:::
+
+## References {.smaller .scrollable}
+
+::: {#refs}
+:::

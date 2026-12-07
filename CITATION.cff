@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these slides or their code, please cite them as below."
+type: software
+title: "How the Brain Maps the Visual Field: Population receptive field (pRF) mapping, explained"
+abstract: >-
+  Interactive slides (Quarto / reveal.js) that explain, click by click, how
+  population receptive field (pRF) mapping with fMRI turns a moving bar
+  stimulus into a map of the visual field on the cortex. All scenes are
+  computed live in the browser from one real measurement.
+authors:
+  - family-names: Linhardt
+    given-names: David
+    affiliation: "High Field MR Center, Center for Medical Physics and Biomedical Engineering, Medical University of Vienna"
+date-released: 2026-12-07
+url: "https://dlinhardt.github.io/prf-explainer/"
+repository-code: "https://github.com/dlinhardt/prf-explainer"
+license: CC-BY-4.0
+keywords:
+  - population receptive field
+  - pRF mapping
+  - retinotopy
+  - fMRI
+  - visual cortex
+  - teaching
+references:
+  - type: article
+    title: "Population receptive field estimates in human visual cortex"
+    authors:
+      - family-names: Dumoulin
+        given-names: Serge O.
+      - family-names: Wandell
+        given-names: Brian A.
+    journal: NeuroImage
+    year: 2008
+    doi: 10.1016/j.neuroimage.2007.09.034

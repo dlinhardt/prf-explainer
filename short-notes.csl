@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="never" default-locale="en-GB">
+  <info>
+    <title>Short notes for slides</title>
+    <id>short-notes-slides</id>
+    <author>
+      <name>David Linhardt</name>
+    </author>
+    <summary>Slide footnotes as "Rosa et al. 2017, Ophthalmology"; full entries in the bibliography (backup slide).</summary>
+    <updated>2026-10-30T00:00:00+00:00</updated>
+  </info>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="symbol" delimiter=", " et-al-min="3" et-al-use-first="1"/>
+      <et-al font-style="normal"/>
+    </names>
+  </macro>
+  <macro name="author-full">
+    <names variable="author">
+      <name initialize-with="." name-as-sort-order="all" sort-separator=" " delimiter=", " and="symbol" delimiter-precedes-last="never" et-al-min="7" et-al-use-first="6"/>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="venue">
+    <choose>
+      <if variable="container-title">
+        <text variable="container-title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="publisher" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+  <citation>
+    <layout delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author-short"/>
+          <text macro="year"/>
+        </group>
+        <text macro="venue"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort>
+      <key macro="author-short"/>
+      <key macro="year"/>
+    </sort>
+    <layout>
+      <group delimiter=" ">
+        <text macro="author-full"/>
+        <text macro="year" prefix="(" suffix=")."/>
+        <text variable="title" suffix="."/>
+        <text macro="venue"/>
+        <text variable="DOI" prefix="doi:"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

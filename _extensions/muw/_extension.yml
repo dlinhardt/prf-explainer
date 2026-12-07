@@ -1,0 +1,17 @@
+title: muw
+author: Michael Woletz and David Linhardt
+version: 0.0.1
+contributes:
+  formats:
+    revealjs:
+      theme: [default, muw.scss]
+      logo:
+        path: "muw-logo-inverse.svg"
+        alt: "Medical University of Vienna"
+      slide-number: true
+      footer: "{{< meta title >}}"
+      csl: chicago-notes.csl
+      include-before: [ '<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {enableAssistiveMml: false}});</script>'] # for allowing fragments within equations
+      title-slide-attributes:
+        data-state: muw-title
+        data-background-color: "#111d4e"
